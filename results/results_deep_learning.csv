@@ -1,0 +1,3 @@
+,Accuracy,Precision,Recall,F1-Score,Train Time (s),Infer Time (s)
+MLP,99.01,98.96,98.99,98.98,89.02,2.1594
+LSTM,97.27,98.25,96.04,97.13,4849.51,27.9438

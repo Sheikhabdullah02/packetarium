@@ -1,0 +1,4 @@
+,Accuracy,Precision,Recall,F1-Score,Train Time (s)
+Stacking Ensemble,99.44,99.45,99.38,99.42,235.1
+Voting Ensemble,99.35,99.37,99.27,99.32,61.23
+Random Forest (base),99.45,99.51,99.35,99.43,9.26
