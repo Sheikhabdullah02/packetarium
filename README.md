@@ -1,4 +1,4 @@
-# Packetarium
+# Packetarium: network intrusion detection on NSL-KDD and CICIDS2017
 
 Ten ways to spot a network attack, compared on two public datasets, from a simple decision tree to an LSTM neural network.
 
