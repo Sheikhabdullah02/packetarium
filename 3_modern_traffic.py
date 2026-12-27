@@ -74,7 +74,7 @@ def preprocess_cicids(df):
     X = X.select_dtypes(include=[np.number])
 
     y        = df["binary_label"].values
-    y_multi  = df["attack_cat"].values
+    y_multi  = df["attack_cat"].to_numpy()
 
     print(f"\nFeatures: {X.shape[1]}  |  Attack ratio: {y.mean()*100:.1f}%")
 

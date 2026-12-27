@@ -60,3 +60,17 @@ python 1_classical_models.py
 | `4_ensembles_and_shap.py` | Combined models, and which signals they use |
 | `5_official_split.py` | The harder test on unseen attacks |
 | `plot_official_split.py` | The chart comparing both tests |
+
+Scripts 1 to 4 save their tables and charts in this folder. The saved ones are in `results/`.
+
+The tests use made-up connections, so they need neither dataset:
+
+```bash
+python -m unittest
+```
+
+## Limits
+
+- NSL-KDD is old, and its attacks do not look like today's traffic.
+- The CICIDS2017 results cover one afternoon and one type of attack.
+- Each model was trained once, so small gaps could be chance.

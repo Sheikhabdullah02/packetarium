@@ -78,7 +78,7 @@ def preprocess(train_df, test_df):
 
     X = df[feature_cols].values
     y = df["binary_label"].values
-    y_multi = df["attack_cat"].values
+    y_multi = df["attack_cat"].to_numpy()
     feature_names = feature_cols
 
     X_train, X_test, y_train, y_test, ym_train, ym_test = train_test_split(
