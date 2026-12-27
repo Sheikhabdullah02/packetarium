@@ -6,7 +6,7 @@ Ten ways to spot a network attack, compared on two public datasets, from a simpl
 
 ## What I found
 
-**The simple model won.** Random Forest beat the neural networks on NSL-KDD and trained far faster.
+**On familiar attacks, the simple model won.** Random Forest beat the neural networks on NSL-KDD and trained far faster.
 
 | Model on NSL-KDD | F1 | Training time |
 |---|---|---|
@@ -24,7 +24,21 @@ They are high partly because the test is easy:
 - The second dataset is one afternoon of CICIDS2017 with a single type of attack, which is why models reach almost 100%.
 - The cross-validation scores include artificial samples, which makes them slightly optimistic.
 
-The next step is to train on the official training file and test on the official test file.
+## The harder test
+
+So I ran it again the hard way: learn from the official training file, then face the official test file, where 3,750 of the 22,544 connections are kinds of attack no model has seen.
+
+![Every model loses accuracy on the official test](results/figures/familiar-vs-new.png)
+
+| Model | Accuracy | Attacks caught | New kinds caught | False alarms |
+|---|---|---|---|---|
+| Neural network (MLP) | **82.0%** | **71%** | **53%** | 4.1% |
+| Decision Tree | 80.3% | 69% | 47% | 4.8% |
+| Random Forest | 78.0% | 64% | 29% | 2.8% |
+| KNN | 76.9% | 65% | 45% | 7.0% |
+| Naive Bayes | 56.5% | 24% | 13% | 0.6% |
+
+**The order changes.** Random Forest wins when the attacks are familiar, but the neural network copes better with new ones. No model here is good enough to guard a network alone.
 
 ## Run it
 
@@ -44,3 +58,5 @@ python 1_classical_models.py
 | `2_deep_learning.py` | MLP and LSTM neural networks |
 | `3_modern_traffic.py` | Six models on CICIDS2017 |
 | `4_ensembles_and_shap.py` | Combined models, and which signals they use |
+| `5_official_split.py` | The harder test on unseen attacks |
+| `plot_official_split.py` | The chart comparing both tests |
