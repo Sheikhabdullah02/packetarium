@@ -58,7 +58,7 @@ python 1_classical_models.py
 | `2_deep_learning.py` | MLP and LSTM neural networks |
 | `3_modern_traffic.py` | Six models on CICIDS2017 |
 | `4_ensembles_and_shap.py` | Combined models, and which signals they use |
-| `5_official_split.py` | The harder test on unseen attacks |
+| `5_official_split.py` | The harder test, which mixes known and new attacks |
 | `plot_official_split.py` | The chart comparing both tests |
 
 Scripts 1 to 4 save their tables and charts in this folder. The saved ones are in `results/`.
